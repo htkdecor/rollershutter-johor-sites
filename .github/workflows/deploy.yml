@@ -28,10 +28,7 @@ jobs:
       - name: Generate Johor HTML pages
         run: |
           python generate_johor.py
-          if [ -d "images" ]; then
-            mkdir -p dist_johor/images
-            cp -r images/* dist_johor/images/
-          fi
+          cp photo1.jpg photo2.jpg photo3.jpg dist_johor/
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

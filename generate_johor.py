@@ -5,7 +5,7 @@ import urllib.parse
 # ==========================================
 # 1. Johor Subdomain 核心配置
 # ==========================================
-DOMAIN = "https://johor.htkdecor.com.my"
+DOMAIN = "https://rollershutterjohor.htkdecor.com.my"
 OUTPUT_DIR = "dist_johor"
 PHONE_DISPLAY = "017-431 5233"
 PHONE_TEL = "0174315233"

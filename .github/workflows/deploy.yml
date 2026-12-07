@@ -39,3 +39,8 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+- name: Generate Johor HTML pages
+        run: |
+          python generate_johor.py
+          mkdir -p dist_johor/images
+          cp -r images/* dist_johor/images/

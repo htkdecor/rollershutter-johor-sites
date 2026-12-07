@@ -81,10 +81,9 @@ regions_data = [
 ]
 
 # ==========================================
-# 3. 柔佛地理生活圈映射（用于智能内链与未匹配地区回退）
+# 3. 柔佛地理生活圈映射
 # ==========================================
 nearby_map = {
-    # 新山 & 依斯干达特区 & 巴西古当带
     "johor-bahru": ["tebrau", "tampoi", "permas-jaya", "skudai", "iskandar-puteri", "plentong"],
     "tebrau": ["johor-bahru", "ulu-tiram", "plentong", "tampoi", "permas-jaya", "masai"],
     "skudai": ["tampoi", "iskandar-puteri", "gelang-patah", "senai", "johor-bahru", "pekan-nanas"],
@@ -100,15 +99,11 @@ nearby_map = {
     "senai": ["kulai", "skudai", "gugusan-taib-andak", "tampoi", "pekan-nanas", "simpang-rengam"],
     "kulai": ["senai", "gugusan-taib-andak", "skudai", "simpang-rengam", "pekan-nanas", "layang-layang"],
     "gugusan-taib-andak": ["kulai", "senai", "kota-tinggi", "ulu-tiram", "layang-layang", "simpang-rengam"],
-
-    # 东柔（哥打丁宜 / 边佳兰 / 丰盛港）
     "kota-tinggi": ["ulu-tiram", "ulu-sungai-johor", "pasir-gudang", "pengerang", "mersing", "gugusan-taib-andak"],
     "ulu-sungai-johor": ["kota-tinggi", "ulu-tiram", "pengerang", "pasir-gudang", "masai", "mersing"],
     "pengerang": ["kota-tinggi", "pasir-gudang", "masai", "ulu-sungai-johor", "mersing", "ulu-tiram"],
     "mersing": ["endau", "kahang", "kota-tinggi", "kluang", "ulu-sungai-johor", "pengerang"],
     "endau": ["mersing", "kahang", "kluang", "kota-tinggi", "paloh", "labis"],
-
-    # 西柔（笨珍 / 峇株巴辖）
     "pontian": ["pekan-nanas", "kukup", "ayer-baloi", "benut", "gelang-patah", "rengit"],
     "pekan-nanas": ["pontian", "gelang-patah", "skudai", "iskandar-puteri", "kulai", "kukup"],
     "kukup": ["pontian", "pekan-nanas", "ayer-baloi", "gelang-patah", "benut", "iskandar-puteri"],
@@ -122,8 +117,6 @@ nearby_map = {
     "semerah": ["batu-pahat", "parit-jawa", "parit-sulong", "muar", "senggarang", "seri-gading"],
     "senggarang": ["batu-pahat", "rengit", "benut", "seri-gading", "parit-raja", "ayer-baloi"],
     "rengit": ["senggarang", "benut", "ayer-baloi", "batu-pahat", "simpang-rengam", "pontian"],
-
-    # 中柔（居銮 / 永平 / 亚依淡 / 新邦令金）
     "kluang": ["ayer-hitam", "rengam", "paloh", "kahang", "simpang-rengam", "yong-peng"],
     "ayer-hitam": ["parit-raja", "yong-peng", "kluang", "simpang-rengam", "seri-gading", "batu-pahat"],
     "yong-peng": ["ayer-hitam", "chaah", "parit-sulong", "seri-medan", "kluang", "labis"],
@@ -132,8 +125,6 @@ nearby_map = {
     "layang-layang": ["simpang-rengam", "rengam", "kulai", "kluang", "gugusan-taib-andak", "senai"],
     "paloh": ["kluang", "chaah", "bekok", "kahang", "yong-peng", "labis"],
     "kahang": ["kluang", "mersing", "endau", "paloh", "rengam", "kota-tinggi"],
-
-    # 北柔（麻坡 / 东甲 / 昔加末）
     "muar": ["bakri", "parit-jawa", "bukit-pasir", "sungai-mati", "tangkak", "pagoh"],
     "bakri": ["muar", "bukit-pasir", "parit-jawa", "pagoh", "panchor", "semerah"],
     "parit-jawa": ["muar", "semerah", "bakri", "bukit-pasir", "batu-pahat", "parit-sulong"],
@@ -538,6 +529,33 @@ def get_area_faqs(slug, area_name):
     ]
 
 
+def build_gallery_html(area_name):
+    return f"""
+                    <div class="my-4">
+                        <h3 class="h6 fw-bold text-dark mb-3"><i class="fas fa-camera text-warning me-2"></i>Recent Roller Shutter Projects &amp; Workmanship</h3>
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <div class="border rounded-3 overflow-hidden h-100 bg-light">
+                                    <img src="/images/shutter-1.jpg" alt="Commercial Shopfront Roller Shutter Installation in {area_name}, Johor" class="img-fluid w-100" style="height: 180px; object-fit: cover;" loading="lazy">
+                                    <div class="p-2 small text-secondary text-center">Shopfront Roller Shutter Installation</div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="border rounded-3 overflow-hidden h-100 bg-light">
+                                    <img src="/images/shutter-2.jpg" alt="Heavy Duty Industrial Warehouse Roller Shutter in {area_name}" class="img-fluid w-100" style="height: 180px; object-fit: cover;" loading="lazy">
+                                    <div class="p-2 small text-secondary text-center">Heavy-Duty Industrial &amp; Factory Shutter</div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="border rounded-3 overflow-hidden h-100 bg-light">
+                                    <img src="/images/shutter-3.jpg" alt="Roller Shutter Motor & Spring Repair Service in {area_name}" class="img-fluid w-100" style="height: 180px; object-fit: cover;" loading="lazy">
+                                    <div class="p-2 small text-secondary text-center">Motorized Upgrade &amp; Spring Repair</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>"""
+
+
 def build_faq_section_and_schema(faqs, area_name):
     faq_items_html = []
     faq_schema_entities = []
@@ -668,6 +686,7 @@ def render_area_page(slug, area_name):
         f"Fast on-site roller shutter installation from <strong>{PRICE_FROM}</strong>, motorized upgrades, and urgent repairs for shoplots and industrial units in <strong>{area_name}, Johor</strong>."
     )
     body_copy = get_area_body_copy(slug, area_name)
+    gallery_html = build_gallery_html(area_name)
     coverage_html = build_local_coverage_html(slug)
     landmarks_html = build_landmarks_html(slug, area_name)
     nearby_html = build_nearby_links_html(slug, area_name)
@@ -688,6 +707,7 @@ def render_area_page(slug, area_name):
     <link rel="canonical" href="{canonical_url}">
     <meta property="og:title" content="{title}">
     <meta property="og:description" content="{description}">
+    <meta property="og:image" content="{DOMAIN}/images/shutter-1.jpg">
     <meta property="og:url" content="{canonical_url}">
     <meta property="og:type" content="website">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -698,6 +718,7 @@ def render_area_page(slug, area_name):
         "@context": "https://schema.org",
         "@type": "Service",
         "name": "Roller Shutter Installation & Repair in {json_escape(area_name)}",
+        "image": "{DOMAIN}/images/shutter-1.jpg",
         "provider": {{
           "@type": "HomeAndConstructionBusiness",
           "name": "{BRAND_NAME}",
@@ -761,8 +782,9 @@ def render_area_page(slug, area_name):
                     <h2 class="h4 fw-bold mb-3">Commercial &amp; Industrial Shutter Services in {area_name}</h2>
                     <p class="text-secondary mb-4">{body_copy}</p>
                     {landmarks_html}
+                    {gallery_html}
                     {coverage_html}
-                    <div class="row g-3">
+                    <div class="row g-3 mt-2">
                         <div class="col-md-6">
                             <div class="p-3 border rounded-3 h-100">
                                 <h3 class="h6 fw-bold"><i class="fas fa-plus-circle text-warning me-2"></i>New Shutter Installation</h3>
@@ -854,6 +876,27 @@ def render_index_page():
 
     <main class="py-5">
         <div class="container">
+            <div class="row g-3 mb-5">
+                <div class="col-md-4">
+                    <div class="border rounded-3 overflow-hidden bg-white shadow-sm">
+                        <img src="/images/shutter-1.jpg" alt="Commercial Shopfront Roller Shutter Johor" class="img-fluid w-100" style="height: 220px; object-fit: cover;">
+                        <div class="p-3 fw-semibold small text-center">Commercial Shoplot Roller Shutters</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="border rounded-3 overflow-hidden bg-white shadow-sm">
+                        <img src="/images/shutter-2.jpg" alt="Heavy Duty Industrial Roller Shutter Johor" class="img-fluid w-100" style="height: 220px; object-fit: cover;">
+                        <div class="p-3 fw-semibold small text-center">Heavy-Duty Industrial &amp; Warehouse Shutters</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="border rounded-3 overflow-hidden bg-white shadow-sm">
+                        <img src="/images/shutter-3.jpg" alt="Roller Shutter Motor & Spring Repair Johor" class="img-fluid w-100" style="height: 220px; object-fit: cover;">
+                        <div class="p-3 fw-semibold small text-center">Motorized Upgrades &amp; Urgent Repairs</div>
+                    </div>
+                </div>
+            </div>
+
             <h2 class="h4 fw-bold mb-4">All 60 Johor Coverage Areas</h2>
             <div class="row g-2">
                 {area_links}
@@ -901,18 +944,15 @@ def generate_sitemap():
 def main():
     os.makedirs(OUTPUT_DIR, exist_ok=True)
 
-    # 1. 生成首页
     with open(os.path.join(OUTPUT_DIR, "index.html"), "w", encoding="utf-8") as f:
         f.write(render_index_page())
 
-    # 2. 生成 60 个柔佛地区子目录页面
     for slug, area_name in regions_data:
         area_dir = os.path.join(OUTPUT_DIR, slug)
         os.makedirs(area_dir, exist_ok=True)
         with open(os.path.join(area_dir, "index.html"), "w", encoding="utf-8") as f:
             f.write(render_area_page(slug, area_name))
 
-    # 3. 生成 sitemap.xml 与 robots.txt
     with open(os.path.join(OUTPUT_DIR, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write(generate_sitemap())
 

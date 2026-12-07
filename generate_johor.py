@@ -14,6 +14,13 @@ PRICE_FROM = "RM 26.00 / ft²"
 BRAND_NAME = "HTK Pintu Shutter Johor"
 TODAY_STR = date.today().isoformat()
 
+FAVICON_DATA_URI = (
+    "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E"
+    "%3Crect width='32' height='32' rx='6' fill='%23d97706'/%3E"
+    "%3Ctext x='16' y='22' text-anchor='middle' fill='%23ffffff' "
+    "font-family='Arial,sans-serif' font-size='18' font-weight='bold'%3EH%3C/text%3E%3C/svg%3E"
+)
+
 # ==========================================
 # 2. Johor 全地区列表（共 60 个）
 # ==========================================
@@ -502,6 +509,16 @@ def json_escape(text):
     )
 
 
+def build_brand_badge_html():
+    return (
+        '<span class="d-inline-flex align-items-center gap-2 me-2">'
+        '<span class="d-inline-flex align-items-center justify-content-center rounded-2 fw-bold text-white shadow-sm" '
+        'style="width: 28px; height: 28px; background-color: #d97706; font-size: 0.95rem; line-height: 1;">H</span>'
+        '<i class="fas fa-globe text-warning"></i>'
+        '</span>'
+    )
+
+
 def get_area_body_copy(slug, area_name):
     if slug in SEO_PROFILES:
         return SEO_PROFILES[slug]["body"]
@@ -530,25 +547,26 @@ def get_area_faqs(slug, area_name):
 
 
 def build_gallery_html(area_name):
+    badge = build_brand_badge_html()
     return f"""
                     <div class="my-4">
-                        <h3 class="h6 fw-bold text-dark mb-3"><i class="fas fa-camera text-warning me-2"></i>Recent Roller Shutter Projects &amp; Workmanship</h3>
+                        <h3 class="h6 fw-bold text-dark mb-3 d-flex align-items-center">{badge}<span>Recent Roller Shutter Projects &amp; Workmanship</span></h3>
                         <div class="row g-3">
                             <div class="col-md-4">
                                 <div class="border rounded-3 overflow-hidden h-100 bg-light">
-                                    <img src="/images/shutter-1.jpg" alt="Commercial Shopfront Roller Shutter Installation in {area_name}, Johor" class="img-fluid w-100" style="height: 180px; object-fit: cover;" loading="lazy">
+                                    <img src="/images/photo1.jpg" alt="Commercial Shopfront Roller Shutter Installation in {area_name}, Johor" class="img-fluid w-100" style="height: 180px; object-fit: cover;" loading="lazy">
                                     <div class="p-2 small text-secondary text-center">Shopfront Roller Shutter Installation</div>
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="border rounded-3 overflow-hidden h-100 bg-light">
-                                    <img src="/images/shutter-2.jpg" alt="Heavy Duty Industrial Warehouse Roller Shutter in {area_name}" class="img-fluid w-100" style="height: 180px; object-fit: cover;" loading="lazy">
+                                    <img src="/images/photo2.jpg" alt="Heavy Duty Industrial Warehouse Roller Shutter in {area_name}" class="img-fluid w-100" style="height: 180px; object-fit: cover;" loading="lazy">
                                     <div class="p-2 small text-secondary text-center">Heavy-Duty Industrial &amp; Factory Shutter</div>
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="border rounded-3 overflow-hidden h-100 bg-light">
-                                    <img src="/images/shutter-3.jpg" alt="Roller Shutter Motor & Spring Repair Service in {area_name}" class="img-fluid w-100" style="height: 180px; object-fit: cover;" loading="lazy">
+                                    <img src="/images/photo3.jpg" alt="Roller Shutter Motor & Spring Repair Service in {area_name}" class="img-fluid w-100" style="height: 180px; object-fit: cover;" loading="lazy">
                                     <div class="p-2 small text-secondary text-center">Motorized Upgrade &amp; Spring Repair</div>
                                 </div>
                             </div>
@@ -692,6 +710,7 @@ def render_area_page(slug, area_name):
     nearby_html = build_nearby_links_html(slug, area_name)
     faqs = get_area_faqs(slug, area_name)
     faq_html, faq_schema = build_faq_section_and_schema(faqs, area_name)
+    brand_badge = build_brand_badge_html()
 
     wa_text = urllib.parse.quote(f"Hi {BRAND_NAME}, I need a roller shutter quote/repair in {area_name}, Johor.")
     wa_url = f"https://wa.me/{WA_NUMBER}?text={wa_text}"
@@ -704,10 +723,11 @@ def render_area_page(slug, area_name):
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{title}</title>
     <meta name="description" content="{description}">
+    <link rel="icon" type="image/svg+xml" href="{FAVICON_DATA_URI}">
     <link rel="canonical" href="{canonical_url}">
     <meta property="og:title" content="{title}">
     <meta property="og:description" content="{description}">
-    <meta property="og:image" content="{DOMAIN}/images/shutter-1.jpg">
+    <meta property="og:image" content="{DOMAIN}/images/photo1.jpg">
     <meta property="og:url" content="{canonical_url}">
     <meta property="og:type" content="website">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -718,7 +738,7 @@ def render_area_page(slug, area_name):
         "@context": "https://schema.org",
         "@type": "Service",
         "name": "Roller Shutter Installation & Repair in {json_escape(area_name)}",
-        "image": "{DOMAIN}/images/shutter-1.jpg",
+        "image": "{DOMAIN}/images/photo1.jpg",
         "provider": {{
           "@type": "HomeAndConstructionBusiness",
           "name": "{BRAND_NAME}",
@@ -746,7 +766,7 @@ def render_area_page(slug, area_name):
 <body class="bg-white text-dark">
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
         <div class="container">
-            <a class="navbar-brand fw-bold text-warning" href="/">{BRAND_NAME}</a>
+            <a class="navbar-brand fw-bold text-warning d-inline-flex align-items-center" href="/">{brand_badge}<span>{BRAND_NAME}</span></a>
             <div class="d-flex gap-2">
                 <a href="tel:{PHONE_TEL}" class="btn btn-outline-light btn-sm"><i class="fas fa-phone me-1"></i>{PHONE_DISPLAY}</a>
                 <a href="{wa_url}" target="_blank" rel="noopener" class="btn btn-success btn-sm"><i class="fab fa-whatsapp me-1"></i>WhatsApp</a>
@@ -839,6 +859,7 @@ def render_index_page():
         f'<i class="fas fa-angle-right text-warning me-1"></i>{name}</a></div>'
         for slug, name in regions_data
     )
+    brand_badge = build_brand_badge_html()
     wa_text = urllib.parse.quote(f"Hi {BRAND_NAME}, I would like to enquire about roller shutter installation/repair in Johor.")
     wa_url = f"https://wa.me/{WA_NUMBER}?text={wa_text}"
 
@@ -849,6 +870,7 @@ def render_index_page():
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Roller Shutter Johor | Installation, Motor & Urgent Repair (From {PRICE_FROM})</title>
     <meta name="description" content="Trusted roller shutter specialist across Johor Bahru, Pasir Gudang, Senai, Skudai, Batu Pahat, Muar & Kluang. New installation from {PRICE_FROM}. Call {PHONE_DISPLAY}.">
+    <link rel="icon" type="image/svg+xml" href="{FAVICON_DATA_URI}">
     <link rel="canonical" href="{DOMAIN}/">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
@@ -856,7 +878,7 @@ def render_index_page():
 <body class="bg-light text-dark">
     <nav class="navbar navbar-dark bg-dark sticky-top">
         <div class="container">
-            <a class="navbar-brand fw-bold text-warning" href="/">{BRAND_NAME}</a>
+            <a class="navbar-brand fw-bold text-warning d-inline-flex align-items-center" href="/">{brand_badge}<span>{BRAND_NAME}</span></a>
             <div class="d-flex gap-2">
                 <a href="tel:{PHONE_TEL}" class="btn btn-outline-light btn-sm">{PHONE_DISPLAY}</a>
                 <a href="{wa_url}" target="_blank" rel="noopener" class="btn btn-success btn-sm">WhatsApp</a>
@@ -879,25 +901,25 @@ def render_index_page():
             <div class="row g-3 mb-5">
                 <div class="col-md-4">
                     <div class="border rounded-3 overflow-hidden bg-white shadow-sm">
-                        <img src="/images/shutter-1.jpg" alt="Commercial Shopfront Roller Shutter Johor" class="img-fluid w-100" style="height: 220px; object-fit: cover;">
+                        <img src="/images/photo1.jpg" alt="Commercial Shopfront Roller Shutter Johor" class="img-fluid w-100" style="height: 220px; object-fit: cover;">
                         <div class="p-3 fw-semibold small text-center">Commercial Shoplot Roller Shutters</div>
                     </div>
                 </div>
                 <div class="col-md-4">
                     <div class="border rounded-3 overflow-hidden bg-white shadow-sm">
-                        <img src="/images/shutter-2.jpg" alt="Heavy Duty Industrial Roller Shutter Johor" class="img-fluid w-100" style="height: 220px; object-fit: cover;">
+                        <img src="/images/photo2.jpg" alt="Heavy Duty Industrial Roller Shutter Johor" class="img-fluid w-100" style="height: 220px; object-fit: cover;">
                         <div class="p-3 fw-semibold small text-center">Heavy-Duty Industrial &amp; Warehouse Shutters</div>
                     </div>
                 </div>
                 <div class="col-md-4">
                     <div class="border rounded-3 overflow-hidden bg-white shadow-sm">
-                        <img src="/images/shutter-3.jpg" alt="Roller Shutter Motor & Spring Repair Johor" class="img-fluid w-100" style="height: 220px; object-fit: cover;">
+                        <img src="/images/photo3.jpg" alt="Roller Shutter Motor & Spring Repair Johor" class="img-fluid w-100" style="height: 220px; object-fit: cover;">
                         <div class="p-3 fw-semibold small text-center">Motorized Upgrades &amp; Urgent Repairs</div>
                     </div>
                 </div>
             </div>
 
-            <h2 class="h4 fw-bold mb-4">All 60 Johor Coverage Areas</h2>
+            <h2 class="h4 fw-bold mb-4 d-flex align-items-center">{brand_badge}<span>All 60 Johor Coverage Areas</span></h2>
             <div class="row g-2">
                 {area_links}
             </div>

@@ -727,7 +727,7 @@ def render_area_page(slug, area_name):
     <link rel="canonical" href="{canonical_url}">
     <meta property="og:title" content="{title}">
     <meta property="og:description" content="{description}">
-    <meta property="og:image" content="{DOMAIN}/images/photo1.jpg">
+    <meta property="og:image" content="{DOMAIN}/photo1.jpg">
     <meta property="og:url" content="{canonical_url}">
     <meta property="og:type" content="website">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">

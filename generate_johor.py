@@ -554,19 +554,19 @@ def build_gallery_html(area_name):
                         <div class="row g-3">
                             <div class="col-md-4">
                                 <div class="border rounded-3 overflow-hidden h-100 bg-light">
-                                    <img src="/images/photo1.jpg" alt="Commercial Shopfront Roller Shutter Installation in {area_name}, Johor" class="img-fluid w-100" style="height: 180px; object-fit: cover;" loading="lazy">
+                                    <img src="/photo1.jpg" alt="Commercial Shopfront Roller Shutter Installation in {area_name}, Johor" class="img-fluid w-100" style="height: 180px; object-fit: cover;" loading="lazy">
                                     <div class="p-2 small text-secondary text-center">Shopfront Roller Shutter Installation</div>
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="border rounded-3 overflow-hidden h-100 bg-light">
-                                    <img src="/images/photo2.jpg" alt="Heavy Duty Industrial Warehouse Roller Shutter in {area_name}" class="img-fluid w-100" style="height: 180px; object-fit: cover;" loading="lazy">
+                                    <img src="/photo2.jpg" alt="Heavy Duty Industrial Warehouse Roller Shutter in {area_name}" class="img-fluid w-100" style="height: 180px; object-fit: cover;" loading="lazy">
                                     <div class="p-2 small text-secondary text-center">Heavy-Duty Industrial &amp; Factory Shutter</div>
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="border rounded-3 overflow-hidden h-100 bg-light">
-                                    <img src="/images/photo3.jpg" alt="Roller Shutter Motor & Spring Repair Service in {area_name}" class="img-fluid w-100" style="height: 180px; object-fit: cover;" loading="lazy">
+                                    <img src="/photo3.jpg" alt="Roller Shutter Motor & Spring Repair Service in {area_name}" class="img-fluid w-100" style="height: 180px; object-fit: cover;" loading="lazy">
                                     <div class="p-2 small text-secondary text-center">Motorized Upgrade &amp; Spring Repair</div>
                                 </div>
                             </div>
@@ -738,7 +738,7 @@ def render_area_page(slug, area_name):
         "@context": "https://schema.org",
         "@type": "Service",
         "name": "Roller Shutter Installation & Repair in {json_escape(area_name)}",
-        "image": "{DOMAIN}/images/photo1.jpg",
+        "image": "{DOMAIN}/photo1.jpg",
         "provider": {{
           "@type": "HomeAndConstructionBusiness",
           "name": "{BRAND_NAME}",
@@ -901,19 +901,19 @@ def render_index_page():
             <div class="row g-3 mb-5">
                 <div class="col-md-4">
                     <div class="border rounded-3 overflow-hidden bg-white shadow-sm">
-                        <img src="/images/photo1.jpg" alt="Commercial Shopfront Roller Shutter Johor" class="img-fluid w-100" style="height: 220px; object-fit: cover;">
+                        <img src="/photo1.jpg" alt="Commercial Shopfront Roller Shutter Johor" class="img-fluid w-100" style="height: 220px; object-fit: cover;">
                         <div class="p-3 fw-semibold small text-center">Commercial Shoplot Roller Shutters</div>
                     </div>
                 </div>
                 <div class="col-md-4">
                     <div class="border rounded-3 overflow-hidden bg-white shadow-sm">
-                        <img src="/images/photo2.jpg" alt="Heavy Duty Industrial Roller Shutter Johor" class="img-fluid w-100" style="height: 220px; object-fit: cover;">
+                        <img src="/photo2.jpg" alt="Heavy Duty Industrial Roller Shutter Johor" class="img-fluid w-100" style="height: 220px; object-fit: cover;">
                         <div class="p-3 fw-semibold small text-center">Heavy-Duty Industrial &amp; Warehouse Shutters</div>
                     </div>
                 </div>
                 <div class="col-md-4">
                     <div class="border rounded-3 overflow-hidden bg-white shadow-sm">
-                        <img src="/images/photo3.jpg" alt="Roller Shutter Motor & Spring Repair Johor" class="img-fluid w-100" style="height: 220px; object-fit: cover;">
+                        <img src="/photo3.jpg" alt="Roller Shutter Motor & Spring Repair Johor" class="img-fluid w-100" style="height: 220px; object-fit: cover;">
                         <div class="p-3 fw-semibold small text-center">Motorized Upgrades &amp; Urgent Repairs</div>
                     </div>
                 </div>

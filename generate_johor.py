@@ -690,15 +690,12 @@ def build_nearby_links_html(slug, area_name):
 
 def render_area_page(slug, area_name):
     profile = SEO_PROFILES.get(slug, {})
-    title = profile.get(
-        "title",
-        f"Roller Shutter {area_name}, Johor | Installation & Repair (From {PRICE_FROM})"
-    )
+    title = f"{area_name} Roller Shutter {PHONE_DISPLAY} CALL HTK"
     description = profile.get(
         "description",
         f"Professional roller shutter installation (from {PRICE_FROM}), motor upgrade & urgent repair in {area_name}, Johor. Call {PHONE_DISPLAY}."
     )
-    h1 = profile.get("h1", f"Roller Shutter Installation &amp; Repair in {area_name}")
+    h1 = f"{area_name} Roller Shutter {PHONE_DISPLAY} CALL HTK"
     lead = profile.get(
         "lead",
         f"Fast on-site roller shutter installation from <strong>{PRICE_FROM}</strong>, motorized upgrades, and urgent repairs for shoplots and industrial units in <strong>{area_name}, Johor</strong>."
